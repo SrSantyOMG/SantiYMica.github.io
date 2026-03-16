@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Historia ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif;background:linear-gradient(120deg,#a8ff2a,#d2b48c);color:#333}
+header{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:white}
+header h1{font-size:3.5rem;margin:0}
+header p{font-size:1.3rem;max-width:600px}
+.btn{margin-top:20px;padding:12px 30px;background:white;color:#6b8e23;border:none;border-radius:30px;font-weight:600;text-decoration:none}
+section{padding:70px 10%}
+
+/* GALERIA ESTILO POLAROID */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;justify-items:center}
+
+.photo{
+background:white;
+padding:12px 12px 40px 12px;
+border-radius:6px;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+transform:rotate(-2deg);
+transition:transform .3s, box-shadow .3s;
+max-width:240px;
+}
+
+.photo:nth-child(even){
+transform:rotate(2deg);
+}
+
+.photo:hover{
+transform:rotate(0deg) scale(1.05);
+box-shadow:0 18px 40px rgba(0,0,0,0.35);
+}
+
+.photo img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:3px;
+cursor:pointer;
+}
+
+.photo::after{
+content:"Nuestro recuerdo";
+position:absolute;
+left:0;
+right:0;
+bottom:10px;
+text-align:center;
+font-size:14px;
+color:#444;
+font-weight:500;
+}
+
+.photo{position:relative;}
+
+/* MODAL FOTO GRANDE */
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:1000;
+}
+.modal img{
+max-width:90%;
+max-height:85%;
+border-radius:20px;
+box-shadow:0 20px 50px rgba(0,0,0,0.6);
+}
+
+.frases{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+.card{
+background:white;
+padding:25px;
+border-radius:25px;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+font-style:italic;
+position:relative;
+}
+
+/* globito estilo mensaje */
+.card::after{
+content:"";
+position:absolute;
+bottom:-12px;
+left:30px;
+width:0;
+height:0;
+border-left:12px solid transparent;
+border-right:12px solid transparent;
+border-top:12px solid white;
+}
+
+footer{
+text-align:center;
+padding:40px 0;
+}
+
+.footer-bubble{
+background:white;
+color:#6b8e23;
+display:inline-block;
+padding:18px 28px;
+border-radius:25px;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+font-weight:500;
+position:relative;
+}
+
+.footer-bubble::after{
+content:"";
+position:absolute;
+bottom:-12px;
+left:50%;
+transform:translateX(-50%);
+width:0;
+height:0;
+border-left:12px solid transparent;
+border-right:12px solid transparent;
+border-top:12px solid white;
+}
+.heart{font-size:40px;animation:latir 1.2s infinite}
+@keyframes latir{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+.music-player{
+position:fixed;
+bottom:20px;
+right:20px;
+background:white;
+border-radius:30px;
+padding:10px 18px;
+box-shadow:0 8px 20px rgba(0,0,0,0.25);
+cursor:pointer;
+font-weight:600;
+color:#6b8e23;
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+/* CUADERNO 10 COSAS */
+.notebook{
+background:white;
+max-width:600px;
+margin:0 auto;
+padding:30px 40px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+text-align:left;
+}
+.notebook h2{
+text-align:center;
+margin-bottom:20px;
+}
+.notebook ol{
+line-height:2;
+font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Para Mi Rulitos <3</h1>
+<p>Esta página es para recordarte lo mucho que te amo y lo feliz que soy a tu lado.</p>
+<a href="#fotos" class="btn">Ver nuestros momentos</a>
+<br><br>
+<a href="https://www.youtube.com/watch?v=K4AfJqUa4H0" target="_blank" class="btn"> Te dedico esta cancion 🎵</a>
+</header>
+
+<section id="fotos">
+<h2>Nuestros Momentos 📸</h2>
+<div class="gallery">
+
+<div class="photo"><img src="foto1.jpg" onclick="abrirFoto(this.src)"></div>
+<div class="photo"><img src="foto2.jpg" onclick="abrirFoto(this.src)"></div>
+<div class="photo"><img src="foto3.jpg" onclick="abrirFoto(this.src)"></div>
+<div class="photo"><img src="foto4.jpg" onclick="abrirFoto(this.src)"></div>
+
+</div>
+</section>
+
+<div class="modal" id="modal" onclick="cerrarFoto()">
+<img id="fotoGrande">
+</div>
+
+<section>
+<h2>Lo que siento por vos 💌</h2>
+<div class="frases">
+<div class="card">"Desde que llegaste a mi vida, todo tiene más sentido."</div>
+<div class="card">"Sos mi casualidad más bonita."</div>
+<div class="card">"Me haces sentir el ser mas querido del universo"</div>
+<div class="card">"Quiero ser la persona q te haga feliz y siempre este ahi para vos"</div>
+<div class="card">"Mi lugar favorito siempre va a ser a tu lado."</div>
+</div>
+</section>
+
+<section style="text-align:center">
+<h2>Feliz 2 meses amor ❤️</h2>
+<p>
+Cada momento con vos se volvió un recuerdo que guardo en lo más profundo de mi corazón.
+Gracias por tu amor, tu compañía y por hacer que cada día sea especial.
+Prometo seguir construyendo miles de recuerdos más a tu lado.
+</p>
+<div class="heart">❤️</div>
+</section>
+
+<section style="text-align:center">
+<h2>Nuestro tiempo juntos ⏳❤️</h2>
+<p>Llevamos compartiendo nuestro amor durante:</p>
+<h3 id="contador" style="font-size:28px"></h3>
+</section>
+
+<section>
+<div class="notebook">
+<h2>10 cosas que amo de vos 💚</h2>
+<ol>
+<li>Tus rulitos hermosos</li>
+<li>Tu sonrisa</li>
+<li>La forma en que me haces sentir querido</li>
+<li>Cuando me miras</li>
+<li>Tu forma de abrazarme</li>
+<li>Lo divertida que sos</li>
+<li>Que siempre estas para mi</li>
+<li>Tu forma de hacerme feliz</li>
+<li>Todos los momentos que vivimos juntos</li>
+<li>Simplemente ser vos ❤️</li>
+</ol>
+</div>
+</section>
+
+<footer>
+<div class="footer-bubble">
+Hecho con mucho amor para Micaela Canzinos Abril 💖
+</div>
+</footer>
+
+<script>
+function abrirFoto(src){
+const modal=document.getElementById('modal');
+const img=document.getElementById('fotoGrande');
+img.src=src;
+modal.style.display='flex';
+}
+
+function cerrarFoto(){
+document.getElementById('modal').style.display='none';
+}
+
+/* CONTADOR DESDE 16 ENERO 2026 */
+const fechaInicio = new Date("2026-01-16T00:00:00");
+
+function actualizarContador(){
+const ahora = new Date();
+
+let años = ahora.getFullYear() - fechaInicio.getFullYear();
+let meses = ahora.getMonth() - fechaInicio.getMonth();
+let dias = ahora.getDate() - fechaInicio.getDate();
+
+if(dias < 0){
+meses--;
+const ultimoMes = new Date(ahora.getFullYear(), ahora.getMonth(), 0).getDate();
+dias += ultimoMes;
+}
+
+if(meses < 0){
+meses += 12;
+años--;
+}
+
+const diff = ahora - fechaInicio;
+const horas = Math.floor((diff / (1000*60*60)) % 24);
+const minutos = Math.floor((diff / (1000*60)) % 60);
+const segundos = Math.floor((diff / 1000) % 60);
+
+let texto = "";
+if(años > 0){
+texto += años + " años ";
+}
+
+texto += meses + " meses " + dias + " días " + horas + " horas " + minutos + " minutos " + segundos + " segundos";
+
+document.getElementById("contador").textContent = texto;
+}
+
+setInterval(actualizarContador,1000);
+actualizarContador();
+
+
+const musica = document.getElementById("musica");
+const icono = document.getElementById("iconoMusica");
+
+function toggleMusica(){
+if(musica.paused){
+musica.play();
+icono.textContent="⏸️";
+}else{
+musica.pause();
+icono.textContent="▶️";
+}
+}
+</script>
+
+
+<audio id="musica">
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-player" onclick="toggleMusica()">
+<span id="iconoMusica">▶️</span>
+<span> Feliz 2 messitos </span>
+</div>
+
+</body>
+</html>
